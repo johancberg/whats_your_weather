@@ -1,7 +1,6 @@
 .DS_Store
 .thumbs.db
 node_modules
-Complete versions
 
 # Quasar core related directories
 .quasar
