@@ -74,7 +74,7 @@ export default {
     }
   },
   mounted() {
-    navigator.permissions.query({ name: 'geolocation' }).then((status) => {
+    navigator.permissions?.query({ name: 'geolocation' }).then((status) => {
       if (status.state === 'granted') {
         this.$router.push('/position');
       }
