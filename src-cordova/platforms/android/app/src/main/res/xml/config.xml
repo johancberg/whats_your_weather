@@ -14,11 +14,12 @@
     <author email="johan94berg@gmail.com" href="http://johancberg.se">
         Johan C Berg
     </author>
-    <content src="index.html" />
+    <content src="http://192.168.1.237:9400" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
     <allow-navigation href="about:*" />
     <allow-navigation href="http://169.254.90.55:9400" />
+    <allow-navigation href="http://192.168.1.237:9400" />
     <preference name="AndroidWindowSplashScreenAnimatedIcon">@drawable/splash_icon</preference>
     <preference name="loglevel" value="DEBUG" />
     <preference name="webView" value="com.ionicframework.cordova.webview.IonicWebViewEngine" />

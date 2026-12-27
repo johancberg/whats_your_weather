@@ -28,7 +28,7 @@
       "cordova-plugin-proguard": {},
       "cordova-plugin-android-build-config": {},
       "cordova-plugin-geolocation": {
-        "GPS_REQUIRED": "true"
+        "GPS_REQUIRED": "false"
       }
     }
   }
