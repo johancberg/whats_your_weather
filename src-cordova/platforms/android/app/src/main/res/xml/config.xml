@@ -14,12 +14,13 @@
     <author email="johan94berg@gmail.com" href="http://johancberg.se">
         Johan C Berg
     </author>
-    <content src="http://192.168.1.237:9400" />
+    <content src="https://192.168.1.199:9400" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
     <allow-navigation href="about:*" />
     <allow-navigation href="http://169.254.90.55:9400" />
-    <allow-navigation href="http://192.168.1.237:9400" />
+    <allow-navigation href="https://192.168.1.199:9400" />
+    <hook src="hooks/limit-location-permissions.js" type="after_prepare" />
     <preference name="AndroidWindowSplashScreenAnimatedIcon">@drawable/splash_icon</preference>
     <preference name="loglevel" value="DEBUG" />
     <preference name="webView" value="com.ionicframework.cordova.webview.IonicWebViewEngine" />

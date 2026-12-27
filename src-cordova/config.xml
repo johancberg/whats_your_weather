@@ -7,6 +7,7 @@
     </author>
     <content src="index.html" />
     <platform name="android">
+        <hook src="hooks/limit-location-permissions.js" type="after_prepare" />
         <preference name="AndroidWindowSplashScreenBackground" value="#00314a" />
         <preference name="AndroidWindowSplashScreenAnimatedIcon">@drawable/splash_icon</preference>
         <preference name="AndroidPostSplashScreenTheme" value="@style/Theme.AppCompat.DayNight.NoActionBar" />
