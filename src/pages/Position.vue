@@ -542,42 +542,40 @@ export default {
           this.time = this.calculateTimezones(response.timestamp);
           this.getWeatherByCoords();
         });
-      } else {
-        if ('geolocation' in navigator) {
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              this.lat = position.coords.latitude;
-              this.lon = position.coords.longitude;
-              this.time = this.calculateTimezones(position.timestamp);
-              this.getWeatherByCoords();
-            },
-            (error) => {
-              if (error.code === 1) {
-                this.$q.dialog({
-                  title: 'Geolocation denied',
-                  message: 'The app does not have permission to access your location. If that is an accident, please allow app access to your location.',
-                });
-              } else if (error.code === 2) {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'Position update is unavailable. Try to search your location for now.',
-                });
-              } else if (error.code === 3) {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'Timeout. The location could not be received in time. Try to search your location for now.',
-                });
-              } else {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'There occured an error getting the location. Try to search your location for now.',
-                });
-              }
-              this.$q.loading?.hide();
-              console.error('Geolocation not available:', error);
+      } else if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            this.lat = position.coords.latitude;
+            this.lon = position.coords.longitude;
+            this.time = this.calculateTimezones(position.timestamp);
+            this.getWeatherByCoords();
+          },
+          (error) => {
+            if (error.code === 1) {
+              this.$q.dialog({
+                title: 'Geolocation denied',
+                message: 'The app does not have permission to access your location. If that is an accident, please allow app access to your location.',
+              });
+            } else if (error.code === 2) {
+              this.$q.dialog({
+                title: 'Error',
+                message: 'Position update is unavailable. Try to search your location for now.',
+              });
+            } else if (error.code === 3) {
+              this.$q.dialog({
+                title: 'Error',
+                message: 'Timeout. The location could not be received in time. Try to search your location for now.',
+              });
+            } else {
+              this.$q.dialog({
+                title: 'Error',
+                message: 'There occured an error getting the location. Try to search your location for now.',
+              });
             }
-          );
-        }
+            this.$q.loading?.hide();
+            console.error('Geolocation not available:', error);
+          }
+        );
       }
     },
     getFullDateName(timeToAdd) {
