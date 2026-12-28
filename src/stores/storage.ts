@@ -9,6 +9,18 @@ const state = {
       active: false,
     },
   },
+  language: {
+    EN: {
+      code: 'en',
+      label: 'English',
+      active: true,
+    },
+    SV: {
+      code: 'sv',
+      label: 'Swedish',
+      active: false,
+    },
+  },
   view: {
     VW1: {
       name: 'Local time',

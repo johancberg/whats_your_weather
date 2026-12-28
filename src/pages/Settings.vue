@@ -19,6 +19,14 @@
       >
       </setting>
 
+      <q-item-label header>Language</q-item-label>
+      <radio
+        :languages="storage.language"
+        :currentLang="storage.lang"
+      >
+      </radio>
+
+
       <q-item-label header>View</q-item-label>
       <setting
         v-for="(setting, id) in storage.view"
@@ -44,6 +52,7 @@
 <script>
 import useStorage from 'stores/storage'
 import * as option from 'components/SettingsMap/Option.vue';
+import * as radio from 'components/SettingsMap/Radio.vue';
 
 export default {
   name: 'WhatsYourWeather',
@@ -63,6 +72,7 @@ export default {
   },
   components: {
     setting: option.default,
+    radio: radio.default,
   },
 };
 </script>

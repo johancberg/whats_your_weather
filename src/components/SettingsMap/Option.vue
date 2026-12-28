@@ -1,5 +1,6 @@
 <template>
   <q-item
+    :key="id"
     @click="toggleActive({ id: id, updates: { active: !setting.active } })"
     tag="label"
     clickable
