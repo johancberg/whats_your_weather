@@ -1,23 +1,19 @@
 <template>
-  <q-page
-    class="blue fullscreen text-white text-center q-pa-sm flex flex-center"
-  >
-    <div>
-      <div style="font-size: 20vh">{{ $t('notFound.title') }}</div>
+  <div id="error404" class="blue fullscreen text-white text-center q-pa-md flex column justify-center align-items-center">
+    <h1 class="text-h2 q-mb-md q-mt-xs">{{ $t('notFound.title') }}</h1>
 
-      <div class="text-h2" style="opacity: 0.8">{{ $t('notFound.message') }}</div>
+    <p class="text-h5" style="opacity: 0.8">{{ $t('notFound.message') }}</p>
 
-      <q-btn
-        class="q-mt-xl"
-        color="white"
-        text-color="blue"
-        unelevated
-        to="/"
-        :label="$t('notFound.goBack')"
-        no-caps
-      />
-    </div>
-  </q-page>
+    <q-btn
+      class="q-mt-md"
+      color="white"
+      text-color="blue"
+      unelevated
+      to="/"
+      :label="$t('notFound.goBack')"
+      no-caps
+    />
+  </div>
 </template>
 
 <script>
@@ -29,6 +25,6 @@ export default {
 <style lang="sass" scoped>
 @import '../css/page-theme'
 
-.q-page
+div#error404
   @include page-theme
 </style>
