@@ -105,7 +105,7 @@
         style="max-height: 90%; width: 100%"
       >
         <div class="day-row" v-for="i in 7" :key="i">
-          <div class="text-white text-weight-light hour-inner">
+          <div class="text-white text-weight-light hour-inner q-mb-md">
             <div class="hour-time">
               <img
                 class="hour-icon"
