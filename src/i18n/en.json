@@ -1,0 +1,52 @@
+{
+  "header.searchPlaceholder": "Search for a city",
+
+  "index.title": "What's Your\nWeather",
+  "index.findLocation": "Find my location",
+
+  "position.toMainPage": "To main page",
+  "position.sevenDays": "7 days",
+  "position.twentyfourHours": "24 hours",
+
+  "notFound.title": "Error 404",
+  "notFound.message": "Oops. Nothing here...",
+  "notFound.goBack": "Go Back",
+
+  "error.title": "Error",
+  "error.geolocationDeniedTitle": "Geolocation denied",
+  "error.geolocationDenied": "The app does not have permission to access your location. If that is an accident, please allow app access to your location.",
+  "error.positionUnavailable": "Position update is unavailable. Try to search your location for now.",
+  "error.positionTimeout": "Timeout. The location could not be received in time. Try to search your location for now.",
+  "error.positionUnknown": "There occurred an error getting the location. Try to search your location for now.",
+  "error.locationNotFound": "The inserted location could not be found.",
+  "error.unexpected": "Something unexpected happened.",
+
+  "settings.title": "What's Your Settings",
+  "settings.back": "Back",
+  "settings.general": "General",
+  "settings.language": "Language",
+  "settings.view": "View",
+  "settings.graphics": "Graphics",
+
+  "settings.GD1.name": "12 hour time format",
+  "settings.GD1.description": "Enable for 2:00 PM, Disable for 14:00",
+  "settings.VW1.name": "Local time",
+  "settings.VW1.description": "Always show the time in my local timezone",
+  "settings.VW2.name": "UTC time",
+  "settings.VW2.description": "Always show the UTC time",
+  "settings.VW3.name": "Rain",
+  "settings.VW3.description": "Show the amount of rain in mm",
+  "settings.VW4.name": "Wind",
+  "settings.VW4.description": "Show the wind in meter per second",
+  "settings.VW5.name": "Feels like",
+  "settings.VW5.description": "Feature to be released",
+  "settings.AN1.name": "Mixed backgrounds",
+  "settings.AN1.description": "When disabled the background will be kept as the theme",
+  "settings.AN2.name": "Stop animations",
+  "settings.AN2.description": "When enabled the background will not animate",
+  "settings.AN3.name": "Maroon Mode",
+  "settings.AN3.description": "Disable for Blue Mode",
+
+  "language.en": "English",
+  "language.sv": "Swedish"
+}

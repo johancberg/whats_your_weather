@@ -17,7 +17,7 @@
       </q-item-section>
 
       <q-item-section>
-        <q-item-label>{{ lang.label }}</q-item-label>
+        <q-item-label>{{ $t(`language.${lang.code}`) }}</q-item-label>
       </q-item-section>
     </q-item>
   </q-item>

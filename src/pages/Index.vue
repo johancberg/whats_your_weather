@@ -7,10 +7,10 @@
     />
 
     <div class="col column text-center text-white">
-      <div class="col text-h2 text-weight-thin">What's Your<br />Weather</div>
+      <div class="col text-h2 text-weight-thin title">{{ $t('index.title') }}</div>
       <q-btn to="/position" class="col" flat="">
         <q-icon left size="3em" name="my_location" />
-        <div>Find my location</div>
+        <div>{{ $t('index.findLocation') }}</div>
       </q-btn>
     </div>
 
@@ -19,6 +19,7 @@
 </template>
 
 <script>
+import { LocalStorage } from 'quasar';
 import useStorage from 'stores/storage'
 import VHeader from 'components/VHeader.vue';
 export default {
@@ -79,7 +80,10 @@ export default {
         this.$router.push('/position');
       }
     });
-    this.detectPreferredLanguage();
+    // Only guess the language until one is saved, to not override the setting
+    if (!LocalStorage.getItem('settings')?.lang) {
+      this.detectPreferredLanguage();
+    }
   },
 };
 </script>
@@ -89,6 +93,8 @@ export default {
 
 .q-page
   @include page-theme
+.title
+  white-space: pre-line
 .skyline
   flex: 0 0 80px
   background: url(../statics/skyline.png)

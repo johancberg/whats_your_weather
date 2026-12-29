@@ -11,9 +11,9 @@
     </q-item-section>
 
     <q-item-section>
-      <q-item-label>{{ setting.name }}</q-item-label>
+      <q-item-label>{{ $t(`settings.${id}.name`) }}</q-item-label>
       <q-item-label caption>
-        {{ setting.description }}
+        {{ $t(`settings.${id}.description`) }}
       </q-item-label>
     </q-item-section>
   </q-item>

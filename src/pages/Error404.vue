@@ -3,9 +3,9 @@
     class="blue fullscreen text-white text-center q-pa-sm flex flex-center"
   >
     <div>
-      <div style="font-size: 20vh">Error 404</div>
+      <div style="font-size: 20vh">{{ $t('notFound.title') }}</div>
 
-      <div class="text-h2" style="opacity: 0.8">Oops. Nothing here...</div>
+      <div class="text-h2" style="opacity: 0.8">{{ $t('notFound.message') }}</div>
 
       <q-btn
         class="q-mt-xl"
@@ -13,7 +13,7 @@
         text-color="blue"
         unelevated
         to="/"
-        label="Go Back"
+        :label="$t('notFound.goBack')"
         no-caps
       />
     </div>

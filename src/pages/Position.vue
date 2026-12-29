@@ -61,7 +61,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">To main page</div>
+          <div class="text-white">{{ $t('position.toMainPage') }}</div>
         </div>
       </q-btn>
       <q-btn
@@ -79,7 +79,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">7 days</div>
+          <div class="text-white">{{ $t('position.sevenDays') }}</div>
         </div>
       </q-btn>
     </div>
@@ -153,7 +153,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">24 hours</div>
+          <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
         </div>
       </q-btn>
       <q-btn class="col" v-on:click="page.sevenDays = false" flat="">
@@ -164,7 +164,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">To main page</div>
+          <div class="text-white">{{ $t('position.toMainPage') }}</div>
         </div>
       </q-btn>
     </div>
@@ -268,7 +268,7 @@
               size="3em"
               name="cloud_queue"
             />
-            <div class="text-white">24 hours</div>
+            <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
           </div>
         </q-btn>
         <q-btn class="col" v-on:click="page.sevenDays = true" flat="">
@@ -279,7 +279,7 @@
               size="3em"
               name="cloud_queue"
             />
-            <div class="text-white">7 days</div>
+            <div class="text-white">{{ $t('position.sevenDays') }}</div>
           </div>
         </q-btn>
       </div>
@@ -480,7 +480,13 @@ export default {
         this.weatherData = getWeather;
         this.lat = this.weatherData.lat;
         this.lon = this.weatherData.lon;
-        this.getCityData();
+        if (getWeather.lang === this.storage.lang) {
+          this.getCityData();
+        } else {
+          // The cached weather description is in another language
+          console.warn(`Cache error. Checking your current coords instead.`);
+          this.getWeatherByCoords();
+        }
       }
     },
     isMidnight(hour) {
@@ -549,23 +555,23 @@ export default {
           (error) => {
             if (error.code === 1) {
               this.$q.dialog({
-                title: 'Geolocation denied',
-                message: 'The app does not have permission to access your location. If that is an accident, please allow app access to your location.',
+                title: this.$t('error.geolocationDeniedTitle'),
+                message: this.$t('error.geolocationDenied'),
               });
             } else if (error.code === 2) {
               this.$q.dialog({
-                title: 'Error',
-                message: 'Position update is unavailable. Try to search your location for now.',
+                title: this.$t('error.title'),
+                message: this.$t('error.positionUnavailable'),
               });
             } else if (error.code === 3) {
               this.$q.dialog({
-                title: 'Error',
-                message: 'Timeout. The location could not be received in time. Try to search your location for now.',
+                title: this.$t('error.title'),
+                message: this.$t('error.positionTimeout'),
               });
             } else {
               this.$q.dialog({
-                title: 'Error',
-                message: 'There occured an error getting the location. Try to search your location for now.',
+                title: this.$t('error.title'),
+                message: this.$t('error.positionUnknown'),
               });
             }
             this.$q.loading?.hide();
@@ -595,8 +601,8 @@ export default {
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'The inserted location could not be found.',
+            title: this.$t('error.title'),
+            message: this.$t('error.locationNotFound'),
           });
           console.error('Error getting city data:', error);
           this.$q.loading?.hide();
@@ -622,19 +628,20 @@ export default {
       }
     },
     getWeatherByCoords() {
+      const lang = this.storage.lang;
       this.$q.loading?.show();
       this.$axios(
-        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${this.storage.lang}&appid=${this.apiKey}&units=metric`
+        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${lang}&appid=${this.apiKey}&units=metric`
       )
         .then((response) => {
-          this.weatherData = response.data;
+          this.weatherData = { ...response.data, lang };
           this.getCityData();
           this.storage.switchWeather({ updates: this.weatherData });
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'Something unexpected happened.',
+            title: this.$t('error.title'),
+            message: this.$t('error.unexpected'),
           });
           console.error('Something unexpected happened: ', error);
         });
@@ -653,8 +660,8 @@ export default {
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'The inserted location could not be found.',
+            title: this.$t('error.title'),
+            message: this.$t('error.locationNotFound'),
           });
           console.error('Error getting inserted location: ', error);
         });

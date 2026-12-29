@@ -3,13 +3,13 @@
     <div class="q-pb-xl q-px-md">
       <q-input dark borderless> </q-input>
       <div class="col column text-center text-white">
-        <div class="col text-h4 text-weight-thin">What's Your Settings</div>
+        <div class="col text-h4 text-weight-thin">{{ $t('settings.title') }}</div>
       </div>
     </div>
     <q-list class="q-py-lg q-px-sm settings-content">
-      <q-btn to="/position" exact: true label="Back" flat icon="arrow_back"
+      <q-btn to="/position" exact: true :label="$t('settings.back')" flat icon="arrow_back"
       name="Back" />
-      <q-item-label header>General</q-item-label>
+      <q-item-label header>{{ $t('settings.general') }}</q-item-label>
 
       <setting
         v-for="(setting, id) in storage.general"
@@ -19,7 +19,7 @@
       >
       </setting>
 
-      <q-item-label header>Language</q-item-label>
+      <q-item-label header>{{ $t('settings.language') }}</q-item-label>
       <radio
         :languages="storage.language"
         :currentLang="storage.lang"
@@ -27,7 +27,7 @@
       </radio>
 
 
-      <q-item-label header>View</q-item-label>
+      <q-item-label header>{{ $t('settings.view') }}</q-item-label>
       <setting
         v-for="(setting, id) in storage.view"
         :key="id"
@@ -36,7 +36,7 @@
       >
       </setting>
 
-      <q-item-label header>Graphics</q-item-label>
+      <q-item-label header>{{ $t('settings.graphics') }}</q-item-label>
       <setting
         v-for="(setting, id) in storage.graphics"
         :key="id"

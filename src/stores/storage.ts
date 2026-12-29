@@ -1,67 +1,48 @@
 import { LocalStorage } from 'quasar';
 import { defineStore } from 'pinia'
 
+// The texts for each setting and language are found by id/code in src/i18n
 const state = {
   general: {
     GD1: {
-      name: '12 hour time format',
-      description: 'Enable for 2:00 PM, Disable for 14:00',
       active: false,
     },
   },
   language: {
     EN: {
       code: 'en',
-      label: 'English',
       active: true,
     },
     SV: {
       code: 'sv',
-      label: 'Swedish',
       active: false,
     },
   },
   view: {
     VW1: {
-      name: 'Local time',
-      description: 'Always show the time in my local timezone',
       active: true,
     },
     VW2: {
-      name: 'UTC time',
-      description: 'Always show the UTC time',
       active: false,
     },
     VW3: {
-      name: 'Rain',
-      description: 'Show the amount of rain in mm',
       active: true,
     },
     VW4: {
-      name: 'Wind',
-      description: 'Show the wind in meter per second',
       active: true,
     },
     VW5: {
-      name: 'Feels like',
-      description: 'Feauture to be released',
       active: false,
     },
   },
   graphics: {
     AN1: {
-      name: 'Mixed backgrounds',
-      description: 'When disabled the background will be kept as the theme',
       active: true,
     },
     AN2: {
-      name: 'Stop animations',
-      description: 'When enabled the background will not animate',
       active: false,
     },
     AN3: {
-      name: 'Maroon Mode',
-      description: 'Disable for Blue Mode',
       active: false,
     },
   },
