@@ -1,5 +1,5 @@
 <template>
-  <q-page v-if="page.twentyfourHours" class="flex column" :class="bgClass">
+  <q-page v-if="page.fortyeightHours" class="flex column" :class="bgClass">
     <VHeader
       :weatherData="weatherData"
       @getWeatherBySearch="getWeatherBySearch($event)"
@@ -16,12 +16,12 @@
         :bar-style="barStyle"
         style="max-height: 90%; width: 100%"
       >
-        <div v-for="i in 24" :key="i" class="q-py-xs hour-row">
+        <div v-for="i in 47" :key="i" class="q-py-xs hour-row">
           <div
             v-if="isMidnight(i)"
             class="text-h6 text-weight-light text-white"
           >
-            {{ getFullDateName(1) }} {{ getDateFormat(1) }}
+            {{ getFullDateName(i / 24) }} {{ getDateFormat(i / 24) }}
           </div>
           <div class="text-white text-weight-light hour-inner">
             <div class="hour-time">
@@ -53,7 +53,7 @@
       </q-scroll-area>
     </div>
     <div class="col row">
-      <q-btn class="col" v-on:click="page.twentyfourHours = false" flat="">
+      <q-btn class="col" v-on:click="page.fortyeightHours = false" flat="">
         <div class="sub-menu">
           <q-icon
             class="text-white icon-auto"
@@ -67,7 +67,7 @@
       <q-btn
         class="col"
         v-on:click="
-          page.twentyfourHours = false;
+          page.fortyeightHours = false;
           page.sevenDays = true;
         "
         flat=""
@@ -142,7 +142,7 @@
         class="col"
         v-on:click="
           page.sevenDays = false;
-          page.twentyfourHours = true;
+          page.fortyeightHours = true;
         "
         flat=""
       >
@@ -153,7 +153,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
+          <div class="text-white">{{ $t('position.fortyeightHours') }}</div>
         </div>
       </q-btn>
       <q-btn class="col" v-on:click="page.sevenDays = false" flat="">
@@ -260,7 +260,7 @@
         >
       </div>
       <div class="col row">
-        <q-btn class="col" v-on:click="page.twentyfourHours = true" flat="">
+        <q-btn class="col" v-on:click="page.fortyeightHours = true" flat="">
           <div class="sub-menu">
             <q-icon
               class="text-white icon-auto"
@@ -268,7 +268,7 @@
               size="3em"
               name="cloud_queue"
             />
-            <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
+            <div class="text-white">{{ $t('position.fortyeightHours') }}</div>
           </div>
         </q-btn>
         <q-btn class="col" v-on:click="page.sevenDays = true" flat="">
@@ -325,7 +325,7 @@ export default {
   name: 'WhatsYourWeather',
   data() {
     return {
-      page: { twentyfourHours: false, sevenDays: false },
+      page: { fortyeightHours: false, sevenDays: false },
       date: new Date(),
       storage: useStorage(),
       timestamp: Date.now(),
