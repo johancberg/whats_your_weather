@@ -3,7 +3,7 @@
     <q-input
       v-model="search"
       @keyup.enter="getWeatherBySearch"
-      placeholder="Search for a city"
+      :placeholder="$t('header.searchPlaceholder')"
       dark
       borderless
     >

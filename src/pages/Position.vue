@@ -7,9 +7,7 @@
     />
 
     <div class="text-white text-center q-mb-lg">
-      <div class="text-h4 text-weight-light">
-        {{ cityData.name }}, {{ cityData.country }}
-      </div>
+      <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
     </div>
     <div class="text-center hour-content">
       <q-scroll-area
@@ -63,7 +61,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">To main page</div>
+          <div class="text-white">{{ $t('position.toMainPage') }}</div>
         </div>
       </q-btn>
       <q-btn
@@ -81,7 +79,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">7 days</div>
+          <div class="text-white">{{ $t('position.sevenDays') }}</div>
         </div>
       </q-btn>
     </div>
@@ -97,9 +95,7 @@
     />
 
     <div class="text-white text-center q-mb-lg">
-      <div class="text-h4 text-weight-light">
-        {{ cityData.name }}, {{ cityData.country }}
-      </div>
+      <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
     </div>
     <div class="text-center hour-content">
       <q-scroll-area
@@ -157,7 +153,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">24 hours</div>
+          <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
         </div>
       </q-btn>
       <q-btn class="col" v-on:click="page.sevenDays = false" flat="">
@@ -168,7 +164,7 @@
             size="3em"
             name="cloud_queue"
           />
-          <div class="text-white">To main page</div>
+          <div class="text-white">{{ $t('position.toMainPage') }}</div>
         </div>
       </q-btn>
     </div>
@@ -185,11 +181,9 @@
 
     <template v-if="weatherData && cityData">
       <div class="text-white text-center">
-        <div class="text-h4 text-weight-light">
-          {{ cityData.name }}, {{ cityData.country }}
-        </div>
+        <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
         <div class="text-h6 text-weight-light">
-          {{ weatherData.current.weather[0].main }}
+          {{ renderWeather(weatherData.current.weather[0]) }}
         </div>
         <div class="text-h1 text-weight-thin q-my-md relative-position">
           <span>{{ Math.round(weatherData.current.temp) }}</span>
@@ -274,7 +268,7 @@
               size="3em"
               name="cloud_queue"
             />
-            <div class="text-white">24 hours</div>
+            <div class="text-white">{{ $t('position.twentyfourHours') }}</div>
           </div>
         </q-btn>
         <q-btn class="col" v-on:click="page.sevenDays = true" flat="">
@@ -285,7 +279,7 @@
               size="3em"
               name="cloud_queue"
             />
-            <div class="text-white">7 days</div>
+            <div class="text-white">{{ $t('position.sevenDays') }}</div>
           </div>
         </q-btn>
       </div>
@@ -367,7 +361,7 @@ export default {
     bgClass() {
       let className = '';
       if (this.weatherData && this.storage.graphics?.AN1?.active) {
-        const currentWeather = this.weatherData.current
+        const currentWeather = this.weatherData.current;
         const timezone = this.weatherData.timezone_offset / 3600;
         const sunsetTime = new Date(currentWeather.sunset * 1000);
         const sunriseTime = new Date(currentWeather.sunrise * 1000);
@@ -445,7 +439,9 @@ export default {
       return number.toString().padStart(2, '0');
     },
     setDestinedTimeFormat(hour, withMinutes = false) {
-      const str = withMinutes ? this.setUTCTimeFormatWithMinutes : this.setUTCTimeFormat;
+      const str = withMinutes
+        ? this.setUTCTimeFormatWithMinutes
+        : this.setUTCTimeFormat;
       let str1 = parseInt(str.slice(0, 2));
       let str2 = str.slice(2);
       if (this.storage.general?.GD1?.active) {
@@ -477,14 +473,20 @@ export default {
       return TIMEZONE_NAMES[timezone] ?? '';
     },
     exeWeather() {
-      const getWeather = this.storage.getWeather
+      const getWeather = this.storage.getWeather;
       if (!getWeather || Object.keys(getWeather).length === 0) {
         this.getLocation();
       } else {
         this.weatherData = getWeather;
         this.lat = this.weatherData.lat;
         this.lon = this.weatherData.lon;
-        this.getCityData();
+        if (getWeather.lang === this.storage.lang) {
+          this.getCityData();
+        } else {
+          // The cached weather description is in another language
+          console.warn(`Cache error. Checking your current coords instead.`);
+          this.getWeatherByCoords();
+        }
       }
     },
     isMidnight(hour) {
@@ -542,42 +544,40 @@ export default {
           this.time = this.calculateTimezones(response.timestamp);
           this.getWeatherByCoords();
         });
-      } else {
-        if ('geolocation' in navigator) {
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              this.lat = position.coords.latitude;
-              this.lon = position.coords.longitude;
-              this.time = this.calculateTimezones(position.timestamp);
-              this.getWeatherByCoords();
-            },
-            (error) => {
-              if (error.code === 1) {
-                this.$q.dialog({
-                  title: 'Geolocation denied',
-                  message: 'The app does not have permission to access your location. If that is an accident, please allow app access to your location.',
-                });
-              } else if (error.code === 2) {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'Position update is unavailable. Try to search your location for now.',
-                });
-              } else if (error.code === 3) {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'Timeout. The location could not be received in time. Try to search your location for now.',
-                });
-              } else {
-                this.$q.dialog({
-                  title: 'Error',
-                  message: 'There occured an error getting the location. Try to search your location for now.',
-                });
-              }
-              this.$q.loading?.hide();
-              console.error('Geolocation not available:', error);
+      } else if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            this.lat = position.coords.latitude;
+            this.lon = position.coords.longitude;
+            this.time = this.calculateTimezones(position.timestamp);
+            this.getWeatherByCoords();
+          },
+          (error) => {
+            if (error.code === 1) {
+              this.$q.dialog({
+                title: this.$t('error.geolocationDeniedTitle'),
+                message: this.$t('error.geolocationDenied'),
+              });
+            } else if (error.code === 2) {
+              this.$q.dialog({
+                title: this.$t('error.title'),
+                message: this.$t('error.positionUnavailable'),
+              });
+            } else if (error.code === 3) {
+              this.$q.dialog({
+                title: this.$t('error.title'),
+                message: this.$t('error.positionTimeout'),
+              });
+            } else {
+              this.$q.dialog({
+                title: this.$t('error.title'),
+                message: this.$t('error.positionUnknown'),
+              });
             }
-          );
-        }
+            this.$q.loading?.hide();
+            console.error('Geolocation not available:', error);
+          }
+        );
       }
     },
     getFullDateName(timeToAdd) {
@@ -601,27 +601,47 @@ export default {
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'The inserted location could not be found.',
+            title: this.$t('error.title'),
+            message: this.$t('error.locationNotFound'),
           });
           console.error('Error getting city data:', error);
           this.$q.loading?.hide();
         });
     },
+    renderCityName() {
+      if (this.storage.lang === 'sv' && this.cityData?.local_names?.sv) {
+        return (
+          this.cityData.local_names[this.storage.lang] +
+          ', ' +
+          this.cityData.country
+        );
+      } else {
+        return this.cityData?.name + ', ' + this.cityData.country;
+      }
+    },
+    renderWeather(weather) {
+      if (this.storage.lang === 'sv') {
+        const label = weather.description;
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      } else {
+        return weather.main;
+      }
+    },
     getWeatherByCoords() {
+      const lang = this.storage.lang;
       this.$q.loading?.show();
       this.$axios(
-        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&appid=${this.apiKey}&units=metric`
+        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${lang}&appid=${this.apiKey}&units=metric`
       )
         .then((response) => {
-          this.weatherData = response.data;
+          this.weatherData = { ...response.data, lang };
           this.getCityData();
           this.storage.switchWeather({ updates: this.weatherData });
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'Something unexpected happened.',
+            title: this.$t('error.title'),
+            message: this.$t('error.unexpected'),
           });
           console.error('Something unexpected happened: ', error);
         });
@@ -640,8 +660,8 @@ export default {
         })
         .catch((error) => {
           this.$q.dialog({
-            title: 'Error',
-            message: 'The inserted location could not be found.',
+            title: this.$t('error.title'),
+            message: this.$t('error.locationNotFound'),
           });
           console.error('Error getting inserted location: ', error);
         });
@@ -655,13 +675,14 @@ export default {
     },
     renderAlert() {
       for (const alert of this.weatherData.alerts) {
-        this.$q.dialog({
-          title: alert.event,
-          message: alert.description,
-        })
-        .catch((error) => {
-          console.error('Error fetching alert details:', error);
-        });
+        this.$q
+          .dialog({
+            title: alert.event,
+            message: alert.description,
+          })
+          .catch((error) => {
+            console.error('Error fetching alert details:', error);
+          });
       }
     },
   },
