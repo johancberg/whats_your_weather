@@ -7,9 +7,7 @@
     />
 
     <div class="text-white text-center q-mb-lg">
-      <div class="text-h4 text-weight-light">
-        {{ cityData.name }}, {{ cityData.country }}
-      </div>
+      <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
     </div>
     <div class="text-center hour-content">
       <q-scroll-area
@@ -97,9 +95,7 @@
     />
 
     <div class="text-white text-center q-mb-lg">
-      <div class="text-h4 text-weight-light">
-        {{ cityData.name }}, {{ cityData.country }}
-      </div>
+      <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
     </div>
     <div class="text-center hour-content">
       <q-scroll-area
@@ -185,11 +181,9 @@
 
     <template v-if="weatherData && cityData">
       <div class="text-white text-center">
-        <div class="text-h4 text-weight-light">
-          {{ cityData.name }}, {{ cityData.country }}
-        </div>
+        <div class="text-h4 text-weight-light">{{ renderCityName() }}</div>
         <div class="text-h6 text-weight-light">
-          {{ weatherData.current.weather[0].main }}
+          {{ renderWeather(weatherData.current.weather[0]) }}
         </div>
         <div class="text-h1 text-weight-thin q-my-md relative-position">
           <span>{{ Math.round(weatherData.current.temp) }}</span>
@@ -367,7 +361,7 @@ export default {
     bgClass() {
       let className = '';
       if (this.weatherData && this.storage.graphics?.AN1?.active) {
-        const currentWeather = this.weatherData.current
+        const currentWeather = this.weatherData.current;
         const timezone = this.weatherData.timezone_offset / 3600;
         const sunsetTime = new Date(currentWeather.sunset * 1000);
         const sunriseTime = new Date(currentWeather.sunrise * 1000);
@@ -445,7 +439,9 @@ export default {
       return number.toString().padStart(2, '0');
     },
     setDestinedTimeFormat(hour, withMinutes = false) {
-      const str = withMinutes ? this.setUTCTimeFormatWithMinutes : this.setUTCTimeFormat;
+      const str = withMinutes
+        ? this.setUTCTimeFormatWithMinutes
+        : this.setUTCTimeFormat;
       let str1 = parseInt(str.slice(0, 2));
       let str2 = str.slice(2);
       if (this.storage.general?.GD1?.active) {
@@ -477,7 +473,7 @@ export default {
       return TIMEZONE_NAMES[timezone] ?? '';
     },
     exeWeather() {
-      const getWeather = this.storage.getWeather
+      const getWeather = this.storage.getWeather;
       if (!getWeather || Object.keys(getWeather).length === 0) {
         this.getLocation();
       } else {
@@ -606,10 +602,29 @@ export default {
           this.$q.loading?.hide();
         });
     },
+    renderCityName() {
+      if (this.storage.lang === 'sv' && this.cityData?.local_names?.sv) {
+        return (
+          this.cityData.local_names[this.storage.lang] +
+          ', ' +
+          this.cityData.country
+        );
+      } else {
+        return this.cityData?.name + ', ' + this.cityData.country;
+      }
+    },
+    renderWeather(weather) {
+      if (this.storage.lang === 'sv') {
+        const label = weather.description;
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      } else {
+        return weather.main;
+      }
+    },
     getWeatherByCoords() {
       this.$q.loading?.show();
       this.$axios(
-        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&appid=${this.apiKey}&units=metric`
+        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${this.storage.lang}&appid=${this.apiKey}&units=metric`
       )
         .then((response) => {
           this.weatherData = response.data;
@@ -653,13 +668,14 @@ export default {
     },
     renderAlert() {
       for (const alert of this.weatherData.alerts) {
-        this.$q.dialog({
-          title: alert.event,
-          message: alert.description,
-        })
-        .catch((error) => {
-          console.error('Error fetching alert details:', error);
-        });
+        this.$q
+          .dialog({
+            title: alert.event,
+            message: alert.description,
+          })
+          .catch((error) => {
+            console.error('Error fetching alert details:', error);
+          });
       }
     },
   },
