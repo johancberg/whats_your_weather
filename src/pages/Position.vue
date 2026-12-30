@@ -591,7 +591,8 @@ export default {
     },
     getCityData() {
       this.$axios(
-        `${this.cityUrl}?lat=${this.lat}&lon=${this.lon}&appid=${this.apiKey}`
+        `${this.cityUrl}?lat=${this.lat}&lon=${this.lon}&appid=${this.apiKey}`,
+        { timeout: 15000 }
       )
         .then((response) => {
           this.cityData = response.data[0];
@@ -631,7 +632,8 @@ export default {
       const lang = this.storage.lang;
       this.$q.loading?.show();
       this.$axios(
-        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${lang}&appid=${this.apiKey}&units=metric`
+        `${this.apiUrl}?lat=${this.lat}&lon=${this.lon}&lang=${lang}&appid=${this.apiKey}&units=metric`,
+        { timeout: 15000 }
       )
         .then((response) => {
           this.weatherData = { ...response.data, lang };
